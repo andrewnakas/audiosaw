@@ -307,7 +307,11 @@ function homeRails() {
       const t = G.TOOLS[slug];
       return chips
         ? `        <li><a href="/${slug}" title="${esc(t.title)}">${esc(t.label)}</a></li>`
-        : `        <li><a href="/${slug}"><span class="rail-tile-title">${esc(t.title)}</span>` +
+        // The space between the two spans is deliberate. The tile is a flex column, so
+        // it changes nothing on screen, but without it the link's text reads
+        // "Audio EditorA multitrack…" to anything that reads the HTML as text
+        // (search snippets, screen readers' link list, llm crawlers).
+        : `        <li><a href="/${slug}"><span class="rail-tile-title">${esc(t.title)}</span> ` +
           `<span class="rail-tile-blurb">${esc(t.blurb)}</span></a></li>`;
     }).join('\n');
 
