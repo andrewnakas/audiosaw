@@ -30,7 +30,9 @@ const EXCLUDE = new Set(['404.html', 'offline.html']);
 // but it is a destination and belongs in the sitemap like any other tool. lastmod tracks
 // the mount, which is the only date this repo actually knows about.
 const EXTRA = [
-  { loc: '/stemflipper', source: 'functions/stemflipper', priority: 0.9, changefreq: 'monthly' },
+  // With the trailing slash: functions/stemflipper/ 301s /stemflipper to /stemflipper/
+  // (the app's relative asset paths need it), and a sitemap should list the final URL.
+  { loc: '/stemflipper/', source: 'functions/stemflipper', priority: 0.9, changefreq: 'monthly' },
 ];
 
 // Priority tiers. Anything unlisted falls through to DEFAULT_PRIORITY.
